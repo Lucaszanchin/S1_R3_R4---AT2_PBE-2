@@ -1,5 +1,6 @@
 import { Categoria } from "../models/Categoria.js";
 import categoriaRepository from "../repositories/categoriaRepository.js";
+import produtoRepository from "../repositories/produtoRepository.js";
 
 const categoriaController = {
     criar: async (req, res) => {
@@ -63,6 +64,28 @@ const categoriaController = {
             res.status(500).json({ message: 'Ocorreu um erro no servidor', errorMessage: error.message })
 
         }
+    },
+
+    selecionarPorId: async (req, res) => {
+
+        try {
+            const id = Number(req.params.id);
+
+            const result = await categoriaRepository.selecionarPorId(id);
+
+            if (!result) {
+                return res.status(400).json({ message: 'Categoria não encontrada' });
+            }
+
+            return res.status(200).json(result);
+
+        } catch (error) {
+
+            console.log(error);
+            res.status(500).json({ message: 'Ocorreu um erro no servidor', errorMessage: error.message })
+
+        }
+
     }
 
 }

@@ -65,15 +65,14 @@ const produtoController = {
     atualizarProduto: async (req, res) => {
         try {
             const id = Number(req.params.id);
-            const caminhoImagem = req.file
-                ? `uploads/image/${req.file.filename}`
-                : undefined;
-
-            const { nome, valor, idCategoria } = req.body;
 
             if (!id) {
                 return res.status(400).json({ message: "ID é obrigatório" });
             }
+
+            const caminhoImagem = req.file ? `uploads/image/${req.file.filename}`: undefined;
+
+            const { nome, valor, idCategoria } = req.body;
 
             const produtoAtual = await produtoRepository.selecionarPorId(id);
 
@@ -89,30 +88,22 @@ const produtoController = {
                 idCategoria: produtoAtual.idCategoria ?? produtoAtual.id_categoria
             };
 
-            const produto = Produto.editar(
-                {
-                    nome,
-                    valor,
-                    idCategoria,
-                    caminhoImagem
-                },
-                produtoFormatado
-            );
+            const produto = {
+                id: id,
+                nome: nome ?? produtoFormatado.nome,
+                valor: valor ?? produtoFormatado.valor,
+                idCategoria: idCategoria ?? produtoFormatado.idCategoria,
+                caminhoImagem: caminhoImagem ?? produtoFormatado.caminhoImagem
+            };
 
             const resultado = await produtoRepository.atualizarProduto(produto);
 
-            return res.status(200).json({
-                message: "Produto atualizado com sucesso",
-                result: resultado
-            });
+            return res.status(200).json({message: "Produto atualizado com sucesso", result: resultado});
 
         } catch (error) {
             console.error(error);
 
-            return res.status(500).json({
-                message: "Erro no servidor",
-                errorMessage: error.message
-            });
+            return res.status(500).json({message: "Erro no servidor", errorMessage: error.message});
         }
     },
 

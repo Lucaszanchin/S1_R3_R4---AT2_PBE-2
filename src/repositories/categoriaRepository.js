@@ -21,6 +21,13 @@ const categoriaRepository = {
         return rows
     },
 
+    selecionarPorId: async (id) => {
+        const sql = 'SELECT * FROM categorias WHERE id = ?';
+        const values = [id];
+        const [rows] = await connection.execute(sql, values);
+        return rows;
+    },
+
     deletar: async (id) => {
         const sql = 'DELETE FROM categorias WHERE id = ?'
         const values = [id];
